@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🏥</div>
+  <div>
+    <h1>Clinic Management System</h1>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('patients')">🧑‍⚕️ Patients</button>
+  <button onclick="showTab('doctors')">👨‍⚕️ Doctors</button>
+  <button onclick="showTab('appointments')">📅 Appointments</button>
+  <button onclick="showTab('records')">📋 Medical Records</button>
+</nav>
+
+<div class="container">
+
+  <!-- PATIENTS -->
+  <div class="section active" id="sec-patients">
+    <div class="section-header"><h2>Patients</h2></div>
+
+    <div class="card">
+      <div class="card-title">Add New Patient</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Name</label><input id="p-name" placeholder="Full name"></div>
+        <div class="form-group"><label>Age</label><input id="p-age" type="number" placeholder="Age"></div>
+        <div class="form-group"><label>Gender</label>
+          <select id="p-gender">
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Contact Info</label><input id="p-contact" placeholder="Phone / Email"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="addPatient()">+ Insert Patient</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Patients</div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Contact</th><th>Action</th></tr></thead>
+      <tbody id="patients-table"></tbody></table>
+    </div>
+  </div>
+
+  <!-- DOCTORS -->
+  <div class="section" id="sec-doctors">
+    <div class="section-header"><h2>Doctors</h2></div>
+
+    <div class="card">
+      <div class="card-title">Add New Doctor</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Name</label><input id="d-name" placeholder="Full name"></div>
+        <div class="form-group"><label>Specialization</label><input id="d-spec" placeholder="e.g. Cardiology"></div>
+        <div class="form-group"><label>Contact Info</label><input id="d-contact" placeholder="Phone / Email"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="addDoctor()">+ Insert Doctor</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Doctors</div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Contact</th><th>Action</th></tr></thead>
+      <tbody id="doctors-table"></tbody></table>
+    </div>
+  </div>
+
+  <!-- APPOINTMENTS -->
+  <div class="section" id="sec-appointments">
+    <div class="section-header"><h2>Appointments</h2></div>
+
+    <div class="card">
+      <div class="card-title">Book Appointment</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Patient</label><select id="a-patient"></select></div>
+        <div class="form-group"><label>Doctor</label><select id="a-doctor"></select></div>
+        <div class="form-group"><label>Date</label><input id="a-date" type="date"></div>
+        <div class="form-group"><label>Time</label><input id="a-time" type="time"></div>
+        <div class="form-group"><label>Status</label>
+          <select id="a-status">
+            <option>Scheduled</option><option>Completed</option><option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="addAppointment()">+ Insert Appointment</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Appointments</div>
+      <table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="appointments-table"></tbody></table>
+    </div>
+  </div>
+
+  <!-- MEDICAL RECORDS -->
+  <div class="section" id="sec-records">
+    <div class="section-header"><h2>Medical Records</h2></div>
+
+    <div class="card">
+      <div class="card-title">Add Medical Record</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Patient</label><select id="r-patient"></select></div>
+        <div class="form-group"><label>Doctor</label><select id="r-doctor"></select></div>
+        <div class="form-group"><label>Date</label><input id="r-date" type="date"></div>
+        <div class="form-group"><label>Diagnosis</label><input id="r-diagnosis" placeholder="e.g. Flu"></div>
+        <div class="form-group"><label>Treatment Details</label><input id="r-treatment" placeholder="e.g. Rest, medication"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="addRecord()">+ Insert Record</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Medical Records</div>
+      <table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Diagnosis</th><th>Treatment</th><th>Action</th></tr></thead>
+      <tbody id="records-table"></tbody></table>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
